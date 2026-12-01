@@ -1,11 +1,29 @@
 [
     {
+        "date_scraping": "01/12/2026 @ 08:01",
+        "date_scraping1": "01/12/2026 @ 08:01",
+        "date": "01/12/2026",
+        "heure": "08:01",
+        "recompense": "Spins et Coins",
+        "lienurl": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_EMAILKxlJQP_20261130",
+        "badge": "NEW"
+    },
+    {
         "date_scraping": "01/12/2026 @ 07:01",
         "date_scraping1": "01/12/2026 @ 07:01",
         "date": "01/12/2026",
         "heure": "07:01",
         "recompense": "Spins et Coins",
         "lienurl": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_FCBYuIpvR_20261201",
+        "badge": "NEW"
+    },
+    {
+        "date_scraping": "01/12/2026 @ 08:01",
+        "date_scraping1": "01/12/2026 @ 08:01",
+        "date": "01/12/2026",
+        "heure": "08:01",
+        "recompense": "Spins et Coins",
+        "lienurl": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_WATSKpUBKL_20261201",
         "badge": "NEW"
     },
     {
