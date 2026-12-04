@@ -1,5 +1,14 @@
 [
     {
+        "date_scraping": "04/12/2026 @ 14:01",
+        "date_scraping1": "04/12/2026 @ 14:01",
+        "date": "04/12/2026",
+        "heure": "14:01",
+        "recompense": "Spins et Coins",
+        "lienurl": "coinmaster://linkhub-v2/?lt=eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJjaWQiOiJhNzhhOTFkZi1iNzU2LTQ2ZDctYWVlNS1hYmM2MjdmYmUyM2liLCJleHAiOm51bGx9.tbaQhSF7BD_fwpTQyIMCuK5BnySuVC5mXyg0L95FYnwsfprducO60HZZNbBXXbw5t30s2LVZxSwhQZbPnnw8CQ",
+        "badge": "NEW"
+    },
+    {
         "date_scraping": "04/12/2026 @ 13:01",
         "date_scraping1": "04/12/2026 @ 13:01",
         "date": "04/12/2026",
@@ -15,7 +24,7 @@
         "heure": "08:01",
         "recompense": "Spins et Coins",
         "lienurl": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_CHATBEBzngm_20261204",
-        "badge": "NEW"
+        "badge": ""
     },
     {
         "date_scraping": "04/12/2026 @ 08:01",
@@ -24,7 +33,7 @@
         "heure": "08:01",
         "recompense": "Spins et Coins",
         "lienurl": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_FCBopbiLF_20261204",
-        "badge": "NEW"
+        "badge": ""
     },
     {
         "date_scraping": "04/12/2026 @ 08:01",
@@ -33,7 +42,7 @@
         "heure": "08:01",
         "recompense": "Spins et Coins",
         "lienurl": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_FCBTGHzlP_20261204",
-        "badge": "NEW"
+        "badge": ""
     },
     {
         "date_scraping": "04/12/2026 @ 07:01",
