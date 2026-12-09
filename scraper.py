@@ -11,6 +11,10 @@ from firebase_admin import credentials, firestore
 url = "https://mosttechs.com/coin-master-60-free-spin/"
 filename = "scrapcoinmaster.json"
 
+# Mettre sur False pendant la validation Apple (ne garde que les liens web https://)
+# Passer sur True une fois l'app validée sur l'App Store pour inclure les liens coinmaster://
+AUTORISER_DEEP_LINKS = False
+
 mois_en_to_num = {
     "january": "01", "januray": "01", "february": "02", "february ": "02", "march": "03", 
     "april": "04", "may": "05", "june": "06", "july": "07", "august": "08", 
@@ -42,13 +46,17 @@ if os.path.exists(filename):
             data_chargee = json.load(json_file)
             if isinstance(data_chargee, list):
                 for item in data_chargee:
-                    if "lienurl" in item:
+                    lien_existant = item.get("lienurl", "")
+                    if lien_existant:
+                        # Purge automatique des deep links si AUTORISER_DEEP_LINKS est False
+                        if not AUTORISER_DEEP_LINKS and not lien_existant.startswith("https://"):
+                            continue
                         try:
                             date_objet = datetime.strptime(item.get("date", ""), "%d/%m/%Y")
                             if date_objet >= limite_conservation:
-                                anciens_liens[item["lienurl"]] = item
+                                anciens_liens[lien_existant] = item
                         except:
-                            anciens_liens[item["lienurl"]] = item
+                            anciens_liens[lien_existant] = item
     except Exception as e:
         print(f"[Attention] Impossible de lire l'historique JSON : {e}")
 
@@ -88,10 +96,8 @@ if status_code == 200:
             current_date_str = f"{jour}/{num_mois}/{annee}"
             continue  
 
-       # 🟢 AJOUT : On vérifie si la date de la section actuelle est trop vieille (inférieure à limite_conservation)
         try:
             date_section = datetime.strptime(current_date_str, "%d/%m/%Y")
-            # Si la date lue sur le site est plus vieille que notre limite, on ignore tous ses liens
             if date_section < limite_conservation:
                 continue
         except:
@@ -104,6 +110,10 @@ if status_code == 200:
             if href.startswith("/") or "t.me" in href.lower() or "telegram.me" in href.lower():
                 continue
             if any(p in href.lower() for p in ["twitter.com", "facebook.com", "whatsapp", "pinterest", "reddit.com"]):
+                continue
+
+            # Filtrage selon le mode choisi (https:// uniquement vs deep links inclus)
+            if not AUTORISER_DEEP_LINKS and not href.startswith("https://"):
                 continue
                 
             keywords = ["coinmaster", "static-mat", "t.co", "bit.ly", "moonactive"]
@@ -136,7 +146,6 @@ if status_code == 200:
                         "badge": badge_actuel
                     })
                 else:
-                    # Ici, plus aucun blocage de date. Si le lien n'est pas dans le JSON, c'est un NOUVEAU !
                     nouveaux_liens_detectes += 1
                     date_scraping1_combinee = f"{current_date_str} @ {heure_actuelle_str}"
                     json_data.append({
